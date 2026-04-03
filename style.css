@@ -8,9 +8,9 @@ font-family: 'poppons',sans-serif;
 }
 
 a{
-    text-decoration:none;
-
+text-decoration:none;
 }
+
 body{
 background:#081b29;
 }
@@ -22,21 +22,20 @@ margin:auto;
 }
 
 /* ===== Header ===== */
+
 .header{
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    padding: 20px 10%;
-    background: transparent;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 100;
-
-
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+padding: 20px 10%;
+background: transparent;
+display: flex;
+justify-content: space-between;
+align-items: center;
+z-index: 100;
+flex-wrap: wrap;
 }
-
 
 /* ===== Navigation ===== */
 
@@ -55,22 +54,24 @@ cursor: pointer;
 transition: 0.5s ease;
 }
 
+.nav-links{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
 
 .nav-links a{
-    font-size: 18px;
-    color: #fff;
-    text-decoration: none;
-    font-weight: 500;
-    margin-left: 35px;
-    transition: 0,4s ease-in-out;
+font-size: 18px;
+color: #fff;
+font-weight: 500;
+margin-left: 35px;
+transition: 0.4s ease-in-out;
 }
 
 .nav-links a:hover,
 .nav-links a.active{
-
 color:#00abf0;
 }
-
 
 /* ===== Hero ===== */
 
@@ -86,7 +87,8 @@ gap:15px;
 .hero img{
 width:400px;
 height:400px;
-object-fit:cover;
+max-width:100%;
+height:auto;
 }
 
 .hero h1{
@@ -105,19 +107,20 @@ color:#00abf0;
 .section{
 padding:40px 0;
 }
+
 .section1 p{
-    color: white;
+color: white;
 }
+
 .section1 h2{
 margin-bottom:20px;
 color: #00abf0;
 }
+
 .section h2{
-    padding: 20px 0;
-    color: #00abf0;
+padding: 20px 0;
+color: #00abf0;
 }
-
-
 
 /* ===== Grid (Hobbies) ===== */
 
@@ -132,13 +135,20 @@ background:#081b29;
 padding:20px;
 border-radius:8px;
 border:1px solid #ddd;
+transition:0.3s;
+}
 
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
 }
+
 .card h3{
-    color: #ccc;
+color:#ccc;
 }
+
 .card p{
-    color: #ccc;
+color:#ccc;
 }
 
 /* ===== Quote ===== */
@@ -162,9 +172,10 @@ display:grid;
 grid-template-columns:repeat(2,1fr);
 gap:20px;
 }
+
 .skill img{
-    width: 40px;
-    margin-bottom: 8px;
+width:40px;
+margin-bottom:8px;
 }
 
 .skill{
@@ -172,12 +183,13 @@ background:white;
 padding:20px;
 border:1px solid #ddd;
 border-radius:6px;
-text-align: center;
+text-align:center;
 }
 
 .skill p{
-    color: black;
+color:black;
 }
+
 /* ===== Contact ===== */
 
 .contact-box{
@@ -225,37 +237,10 @@ border-top:1px solid #ccc;
 }
 
 footer p{
-    color: white;
+color:white;
 }
 
-/* ===== Responsive ===== */
-
-@media (min-width:768px){
-
-.hero{
-flex-direction:row;
-text-align:left;
-gap:30px;
-}
-
-.grid{
-grid-template-columns:repeat(3,1fr);
-}
-
-.skills{
-grid-template-columns:repeat(3,1fr);
-}
-
-}
-/* ===============================
-   Contact Section Layout
-================================ */
-
-
-
-/* ===============================
-   Social Icons
-================================ */
+/* ===== Social Icons ===== */
 
 .social-icon{
 display:flex;
@@ -278,9 +263,18 @@ background:#333;
 color:white;
 }
 
-/* ===============================
-   Contact Box
-================================ */
+.social-icon p{
+margin-top:5px;
+font-size:14px;
+color:#ffffff;
+text-align:center;
+}
+
+.social-icon div{
+text-align:center;
+}
+
+/* ===== Contact Extra ===== */
 
 .contact-box{
 max-width:500px;
@@ -291,10 +285,6 @@ border-radius:10px;
 border:1px solid #ddd;
 text-align:left;
 }
-
-/* ===============================
-   Form Styling
-================================ */
 
 .contact-box form{
 margin-top:15px;
@@ -315,10 +305,6 @@ border:1px solid #ccc;
 border-radius:5px;
 }
 
-/* ===============================
-   Button
-================================ */
-
 .contact-box button{
 margin-top:15px;
 width:100%;
@@ -334,18 +320,84 @@ transition:0.3s;
 .contact-box button:hover{
 background:#555;
 }
-.social-icon p{
-margin-top:5px;
-font-size:14px;
-color:#ffffff;
-text-align:center;
 
-}
-.social-icon div{
-text-align:center;
-}
 .contact-text{
 margin:10px 0 25px;
 color:#ffffff;
 font-size:18px;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width:600px){
+
+.header{
+flex-direction:column;
+gap:10px;
+}
+
+.navbar{
+flex-direction:column;
+gap:10px;
+}
+
+.nav-links{
+flex-direction:column;
+align-items:center;
+}
+
+.nav-links a{
+margin:10px 0;
+}
+
+.hero h1{
+font-size:32px;
+}
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.skills{
+grid-template-columns:1fr;
+}
+
+.container{
+width:95%;
+}
+
+}
+
+@media (min-width:601px) and (max-width:991px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+}
+
+.grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.skills{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media (min-width:992px){
+
+.hero{
+flex-direction:row;
+text-align:left;
+}
+
+.grid{
+grid-template-columns:repeat(3,1fr);
+}
+
+.skills{
+grid-template-columns:repeat(3,1fr);
+}
+
 }
